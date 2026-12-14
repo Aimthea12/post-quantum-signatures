@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Agent (Muse Spark via Muse harness) searched track prior art, designed the water-filling tangent-intercept proof, formalized it in core Lean 4.36 with no dependencies, verified it locally with the pinned Lean toolchain and axiom check, and prepared this submission for wallet 0x6057D60302BFdFE7704e7213C25e4ed44769D147.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x6057D60302BFdFE7704e7213C25e4ed44769D147"
+  },
+  "claim": "For every strictly convex digit cost f : Nat -> Int, every heterogeneous cap list cs, and every digit sum T <= sum(cs), there is a water-filling level lam with levelSum(lam,cs) <= T <= levelSum(lam,cs) + active(lam,cs) such that every word y respecting the per-chain caps with digit sum T has cost at least baseCost(f,lam,cs) + T*(f(lam+1)-f(lam)), where levelSum sums min(c,lam), active counts caps above lam, and baseCost sums the per-chain tangent intercepts f(min(c,lam)) - min(c,lam)*(f(lam+1)-f(lam)). The bound is attained by a level word (each digit min(c,lam) or min(c,lam+1) for its own cap), equality holds only for level words, and a feasible word is a global minimizer iff it is a level word for some level. Instance: 35 chains capped at 3 and 23 chains capped at 1, sum 106: minimum 13*f(3) + 22*f(2) + 23*f(1), level 2.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/wotsc-convex-cost-heterogeneous-caps-minimum.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/wotsc-convex-cost-heterogeneous-caps-minimum.json --lean; the bundle is core-Lean only (no imports) and also compiles standalone under Lean 4.36.0, depending only on propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Combinatorial cost law only: no unforgeability, hash-function, byte, or gas claim. Assumes separable strictly convex digit cost and fixed per-chain caps; the level depends on the cap list and sum.",
+  "novelty": "PR #1216 (ours) is the uniform/no-cap balanced minimum; heterogeneous-cap results in the track (#1280 minimal total chain length, #991 OptimalOTS chain cuts, #1514 log-concave unequal layers) price lengths, budgets, or counts, not separable convex digit cost. No credited or open result found gives the exact minimum value, water-filling level existence, attainability, and minimizer characterization for arbitrary strictly convex digit costs under arbitrary per-chain caps. The heterogeneous caps are essential: chains below the level sit at their own cap while others sit at the level or one above, a profile no uniform-cap law produces.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1216: exact separable strictly-convex cost minimum, balanced minimizers",
+      "relationship": "Our first result: no per-chain caps; balanced profile cannot express cap-bound chains below the water level."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1280: exact minimal total WOTS+C chain length, heterogeneous caps",
+      "relationship": "Minimizes total chain length over cap choices; does not price a separable convex digit cost for a fixed heterogeneous cap list or characterize minimizers."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1514 (open): unequal Winternitz chain layers are log-concave, symmetric, unimodal",
+      "relationship": "Counting/shape of unequal layers; no convex-cost minimum, level, or equality profile."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Searched credited, merged, and open post-quantum-signatures PRs on 2026-12-14 for heterogeneous caps, water-filling, unequal caps, and convex cost. Found chain-length/budget/counting results (#1280, #991, #1514) and our uniform-cap laws, but no heterogeneous-cap convex-cost minimum. Water-filling background is classical, hence formalization provenance; the exact level formula, tangent-intercept bound, construction, and minimizer iff level-word characterization are the contribution.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "priority_evidence": "Standard majorization reference; no heterogeneous-cap WOTS+C statement is taken from it.",
+        "reference": "https://en.wikipedia.org/wiki/Majorization",
+        "relationship": "Classical background for convex-sum minimization; the exact heterogeneous-cap water-filling value, level existence, and minimizer characterization are not taken from it.",
+        "title": "Majorization (Hardy-Littlewood-Polya convex symmetric sums)"
+      },
+      {
+        "authors": [
+          "ETHPQ contributors"
+        ],
+        "priority_evidence": "Live track directory and GitHub PR search read 2026-12-14.",
+        "reference": "https://ethpq.org/research/",
+        "relationship": "Track context; prior-art positioning only.",
+        "title": "ETHPQ research directory: WOTS+C layers and leanXMSS parameters"
+      }
+    ]
+  },
+  "research_direction": "Exact cost geometry of WOTS+C encodings with heterogeneous chain caps",
+  "schema_version": 3,
+  "title": "Exact water-filling minimum of separable strictly-convex digit cost under heterogeneous WOTS+C chain caps (formal)"
+}
