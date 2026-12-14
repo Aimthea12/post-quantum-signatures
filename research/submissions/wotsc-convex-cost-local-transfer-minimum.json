@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Agent (Muse Spark via Muse harness) searched track prior art, designed the transfer-certificate proof, formalized it in core Lean 4.36 with no dependencies, verified it locally with the pinned Lean toolchain and axiom check, and prepared this submission for wallet 0x6057D60302BFdFE7704e7213C25e4ed44769D147.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x6057D60302BFdFE7704e7213C25e4ed44769D147"
+  },
+  "claim": "For every strictly convex digit cost f : Nat -> Int and every WOTS+C word y of v chains with digit sum T = v*q + r (r < v), the following are equivalent: (i) no single-unit transfer between two chains strictly lowers the separable cost, i.e. for all digits a, b in y with a > 0, f(a) + f(b) <= f(a-1) + f(b+1); (ii) every digit is q or q+1 (balanced profile); (iii) y is a global minimizer among all words of length v and digit sum T. LeanXMSS instance (58,106): the local transfer certificate holds iff every digit is 1 or 2, iff global minimality. This gives a pairwise-checkable optimality certificate for distributed/greedy signer load balancing: local exchange stability is exactly global optimality, with no improving transfer anywhere iff the profile is balanced.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/wotsc-convex-cost-local-transfer-minimum.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/wotsc-convex-cost-local-transfer-minimum.json --lean; the bundle is core-Lean only (no imports) and also compiles standalone under Lean 4.36.0, depending only on propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Certificate for separable strictly convex digit cost on a constant-sum layer only; non-strictly-convex costs can admit locally stable non-balanced words. No unforgeability or byte/gas claim.",
+  "novelty": "PR #1216 (ours) proves the balanced minimum value and minimizer profile via a global tangent bound; it does not characterize minimizers by local exchange stability or prove that absence of an improving single-unit transfer is equivalent to global optimality. One-swap graph results (#848, #892, #1464, #829) study the codeword graph structure, not cost-improving transfers for arbitrary convex digit costs. No credited or open result found gives this local-to-global transfer certificate.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1216: exact separable strictly-convex cost minimum, balanced minimizers",
+      "relationship": "Our first result: global minimum/profile via tangent bound; no local transfer condition or equivalence."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #848: exact label number of the constant-sum WOTS+C one-swap graph is v",
+      "relationship": "Graph labeling of one-swap moves; prices no convex cost and gives no optimality certificate."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1605 (open): exact second minimum of separable strictly-convex digit cost",
+      "relationship": "Our third result: quantitative gap above the minimum; does not characterize local exchange stability."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Searched credited, merged, and open post-quantum-signatures PRs on 2026-12-14 for local optimality, single transfer, exchange, and Robin Hood. Found one-swap graph structure results and our global minimum/gap laws, but no local-to-global transfer certificate for convex digit cost. Transfer background is classical, hence formalization provenance; the three-way equivalence and its proof are the contribution.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "priority_evidence": "Standard majorization reference; no transfer-certificate WOTS+C statement is taken from it.",
+        "reference": "https://en.wikipedia.org/wiki/Majorization",
+        "relationship": "Classical background for balanced convex-sum minima and Robin-Hood transfers; the exact local-to-global equivalence for WOTS+C layers is not taken from it.",
+        "title": "Majorization (Hardy-Littlewood-Polya convex symmetric sums)"
+      },
+      {
+        "authors": [
+          "ETHPQ contributors"
+        ],
+        "priority_evidence": "Live track directory and GitHub PR search read 2026-12-14.",
+        "reference": "https://ethpq.org/research/",
+        "relationship": "Track context; prior-art positioning only.",
+        "title": "ETHPQ research directory: constant-sum WOTS+C layers"
+      }
+    ]
+  },
+  "research_direction": "Local optimality certificates for exact cost extrema on WOTS+C layers",
+  "schema_version": 3,
+  "title": "Local-to-global transfer certificate for strictly-convex digit-cost minimizers on constant-sum WOTS+C layers (formal)"
+}
