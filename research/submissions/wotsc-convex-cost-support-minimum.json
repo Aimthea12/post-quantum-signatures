@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Agent (Muse Spark via Muse harness) searched track prior art, designed the support-aware tangent proof, formalized it in core Lean 4.36 with no dependencies, verified it locally with the pinned Lean toolchain and axiom check, and prepared this submission for wallet 0x6057D60302BFdFE7704e7213C25e4ed44769D147.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x6057D60302BFdFE7704e7213C25e4ed44769D147"
+  },
+  "claim": "For every strictly convex digit cost f : Nat -> Int (forward differences strictly increasing), 1 <= m <= v, T >= m, writing T - m = m*q + r with r < m, every WOTS+C word of v chains with digit sum T and exactly m nonzero digits has separable cost sum_i f(x_i) at least (v-m)*f(0) + (m-r)*f(q+1) + r*f(q+2). The bound is attained (r digits q+2, m-r digits q+1, v-m digits 0), and equality holds only when every digit is 0, q+1, or q+2. On the leanXMSS layer (v,T) = (58,106) with exactly m = 53 active chains the minimum is 5*f(0) + 53*f(2), attained by 53 digits equal to 2 and 5 inactive chains.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/wotsc-convex-cost-support-minimum.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/wotsc-convex-cost-support-minimum.json --lean; the bundle is core-Lean only (no imports) and also compiles standalone under Lean 4.36.0, depending only on propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Combinatorial cost law only: it does not prove unforgeability, does not model a specific hash function, and assumes a separable strictly convex digit cost with an exact active-chain count. Non-strictly-convex costs can have additional minimizers outside the stated profile. It does not by itself give signature byte or gas floors.",
+  "novelty": "PR #1216 (ours) characterizes the balanced minimum with no support constraint, where the active-chain count is forced by the profile; PR #862 counts constant-sum words by support size but prices no cost. No credited or open result found gives the exact minimum, attainability, and equality profile for an arbitrary separable strictly convex digit cost under an exact active-chain (support) constraint, where inactive chains pay f(0) and the active digits rebalance one level higher. The support constraint is essential: the minimizer profile, value formula, and leanXMSS instance all differ from the unconstrained balanced law.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1216: exact separable strictly-convex cost minimum, balanced minimizers",
+      "relationship": "Our first result: unconstrained-support minimum. It does not fix the number of active chains, does not price inactive chains at f(0) against a support budget, and its profile cannot realize an arbitrary exact support m."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #862: exact support-size distribution of constant-sum WOTS+C layers",
+      "relationship": "Counts words by support size via a subtract-one bijection; it proves no cost bound, minimum value, or minimizer profile for convex digit costs."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1386: exact separable strictly-convex cost maximum of capped constant-sum layers",
+      "relationship": "Our second result, the capped maximum with concentrated profile; opposite extremum and a cap constraint rather than an exact-support constraint."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Searched credited, merged, and open post-quantum-signatures PRs on 2026-12-14 for support, nonzero digits, active chains, sparsity, and convex cost. Found support-size counting (#862), support-overlap moments (#1074), and our unconstrained minimum (#1216) and capped maximum (#1386), but no exact-support convex-cost minimum or equality classification. The convex-exchange principle is classical (majorization/Karamata), hence formalization provenance; the exact support-constrained integer formula, tangent proof with inactive-chain accounting, attainability, and equality profile are the contribution.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "priority_evidence": "Standard reference for Karamata/majorization background; no WOTS+C support-constrained statement, formula, or equality profile is taken from it.",
+        "reference": "https://en.wikipedia.org/wiki/Majorization",
+        "relationship": "Classical background: separable convex sums under a fixed total are minimized by balanced profiles; this submission formalizes the exact integer minimum and equality classification under an exact-support constraint on WOTS+C layers, which the classical statement does not give.",
+        "title": "Majorization (Hardy-Littlewood-Polya convex symmetric sums)"
+      },
+      {
+        "authors": [
+          "ETHPQ contributors"
+        ],
+        "priority_evidence": "Live track directory and GitHub PR search read 2026-12-14; used only for parameters and prior-art positioning, not for the proof.",
+        "reference": "https://ethpq.org/research/",
+        "relationship": "Track context: constant-sum WOTS+C layers, the (58,106) leanXMSS layer, and credited neighbouring results cited as prior art.",
+        "title": "ETHPQ research directory: constant-sum WOTS+C layers and leanXMSS parameters"
+      }
+    ]
+  },
+  "research_direction": "Exact cost geometry of constant-sum WOTS+C encodings under active-chain budgets",
+  "schema_version": 3,
+  "title": "Exact separable strictly-convex cost minimum of constant-sum WOTS+C layers with exactly m active chains (formal)"
+}
