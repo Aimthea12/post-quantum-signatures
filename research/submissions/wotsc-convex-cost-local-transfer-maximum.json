@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Agent (Muse Spark via Muse harness) searched track prior art, brute-force-checked the equivalence, designed the capped transfer-certificate proof, formalized it in core Lean 4.36 with no dependencies, verified it locally with the pinned Lean toolchain and axiom check, and prepared this submission for wallet 0x6057D60302BFdFE7704e7213C25e4ed44769D147.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x6057D60302BFdFE7704e7213C25e4ed44769D147"
+  },
+  "claim": "For every strictly convex digit cost f : Nat -> Int, cap c > 0, and feasible WOTS+C word y of v chains with digits at most c and digit sum T = k*c + r (r < c), the following are equivalent: (i) no single-unit transfer between two distinct chain positions (donor digit a > 0, recipient digit b < c) strictly raises the separable cost; (ii) y has the concentrated profile (every digit 0, c, or r, with at most one non-extreme digit and none when r = 0); (iii) y is a global maximizer among feasible words. LeanXMSS instance (3,58,106): the local certificate, the concentrated profile 35 digits at cap 3, one digit 1, 22 digits 0, and global maximality with cost 35*f(3)+f(1)+22*f(0) are equivalent. Local exchange stability is exactly global optimality on the capped layer.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/wotsc-convex-cost-local-transfer-maximum.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/wotsc-convex-cost-local-transfer-maximum.json --lean; the bundle is core-Lean only (no imports) and also compiles standalone under Lean 4.36.0, depending only on propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Certificate for separable strictly convex digit cost on a capped constant-sum layer only; non-strictly-convex costs can admit locally stable non-concentrated words. No unforgeability or byte/gas claim.",
+  "novelty": "PR #1386 (ours) proves the capped maximum value and concentrated maximizer profile via a global induction; it does not characterize maximizers by local exchange stability. PR #1615 (ours, open) is the analogous certificate on the balanced minimum side without a cap, where the transfer geometry and profile differ (cap-bound recipients and the remainder digit are essential here). One-swap graph results price no convex cost. No credited or open result found gives this capped local-to-global transfer certificate.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1386: exact separable strictly-convex cost maximum of capped constant-sum layers",
+      "relationship": "Our second result: global maximum/profile; no local transfer condition or equivalence."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1615 (open): local-to-global transfer certificate for digit-cost minimizers",
+      "relationship": "Our ninth result: uncapped balanced-minimum certificate; capped maximizer certificate has different feasible transfers (recipient below cap) and concentrated profile."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1611 (open): exact second maximum, sharp deficit gap",
+      "relationship": "Our sixth result: quantitative deficit below the maximum in remainder-one regime; does not characterize local stability."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Searched credited, merged, and open post-quantum-signatures PRs on 2026-12-14 for local optimality, single transfer, exchange, and capped maximizer. Found our global maximum, deficit, and uncapped minimum certificate, but no capped maximizer transfer certificate. The equivalence was checked against brute-force enumeration at small parameters before formalization. Transfer background is classical, hence formalization provenance; the three-way equivalence and proof are the contribution.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "priority_evidence": "Standard majorization reference; no capped transfer-certificate WOTS+C statement is taken from it.",
+        "reference": "https://en.wikipedia.org/wiki/Majorization",
+        "relationship": "Classical background for concentrated convex-sum maxima and transfers; the exact capped local-to-global equivalence is not taken from it.",
+        "title": "Majorization (Hardy-Littlewood-Polya convex symmetric sums)"
+      },
+      {
+        "authors": [
+          "ETHPQ contributors"
+        ],
+        "priority_evidence": "Live track directory and GitHub PR search read 2026-12-14.",
+        "reference": "https://ethpq.org/research/",
+        "relationship": "Track context; prior-art positioning only.",
+        "title": "ETHPQ research directory: capped WOTS+C layers and leanXMSS parameters"
+      }
+    ]
+  },
+  "research_direction": "Local optimality certificates for exact cost extrema on capped WOTS+C layers",
+  "schema_version": 3,
+  "title": "Local-to-global transfer certificate for strictly-convex digit-cost maximizers on capped WOTS+C layers (formal)"
+}
