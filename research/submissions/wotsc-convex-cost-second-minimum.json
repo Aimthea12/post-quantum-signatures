@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "Agent (Muse Spark via Muse harness) searched track prior art, derived the tangent-excess gap decomposition, formalized it in core Lean 4.36 with no dependencies, verified it locally with the pinned Lean toolchain and axiom check, and prepared this submission for wallet 0x6057D60302BFdFE7704e7213C25e4ed44769D147.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x6057D60302BFdFE7704e7213C25e4ed44769D147"
+  },
+  "claim": "For every strictly convex digit cost f : Nat -> Int, layer parameters v, q >= 1, 2 <= r <= v-2 with digit sum T = v*q + r, let A = f(q-1)+f(q+1)-2*f(q) and B = f(q+2)+f(q)-2*f(q+1) be the two second differences at the balanced profile (both at least 1). Every non-balanced word (some digit outside {q, q+1}) has separable cost at least minCost + min(A,B), where minCost = (v-r)*f(q) + r*f(q+1); this second-minimum bound is attained; and equality holds only for the one-deviation profiles: one digit q-1 with r+1 digits q+1 when A <= B, or one digit q+2 with r-2 digits q+1 when B <= A. On the leanXMSS layer (v,T) = (58,106) the exact gap above the balanced minimum 10*f(1)+48*f(2) is min(f(0)+f(2)-2*f(1), f(3)+f(1)-2*f(2)).",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/wotsc-convex-cost-second-minimum.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/wotsc-convex-cost-second-minimum.json --lean; the bundle is core-Lean only (no imports) and also compiles standalone under Lean 4.36.0, depending only on propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Stated in the clean regime q >= 1 and 2 <= r <= v-2 where both one-deviation profiles exist; boundary regimes (r in {0,1,v-1}, q = 0) have different second-minimum formulas and are not claimed. Combinatorial cost law only; no unforgeability or byte/gas floor is claimed.",
+  "novelty": "PR #1216 (ours) proves the balanced minimum value and minimizer profile but no quantitative gap: it does not determine the second minimum, the exact excess of the cheapest non-balanced word, or which one-deviation profile attains it. Open PR #829 is the second minimum of one-swap graph degree, a different quantity. No credited or open result found gives the exact second-minimum cost, sharp gap min(A,B) in the two adjacent second differences, and equality classification for arbitrary separable strictly convex digit costs. This is a quantitative stability law for the balanced minimizer, not a restatement of the minimum.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1216: exact separable strictly-convex cost minimum, balanced minimizers",
+      "relationship": "Our first result: minimum value and minimizer profile only; no second minimum, gap, or one-deviation equality classification."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #829 (open): exact low-end one-swap degree spectrum, second minimum and gap",
+      "relationship": "Graph-degree spectrum of the one-swap graph, not separable digit cost; it prices no convex cost and gives no cost gap in second differences of f."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #919: exact 1-median of the constant-sum WOTS+C layer",
+      "relationship": "Distance-sum median characterization (balanced words); a different functional with no convex-cost second minimum."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Searched credited, merged, and open post-quantum-signatures PRs on 2026-12-14 for second minimum, quantitative stability, gap, and convex cost. Found our balanced minimum (#1216), the open graph-degree second minimum (#829), and the 1-median law (#919), but no second-minimum separable convex digit cost or sharp gap. Convex-exchange background is classical, hence formalization provenance; the tangent-excess decomposition, exact gap min(A,B), attainability, and equality classification are the contribution.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "priority_evidence": "Standard majorization reference; no second-minimum WOTS+C statement is taken from it.",
+        "reference": "https://en.wikipedia.org/wiki/Majorization",
+        "relationship": "Classical background for balanced convex-sum minima; the exact integer second minimum, gap formula, and one-deviation equality profiles for WOTS+C layers are not taken from it.",
+        "title": "Majorization (Hardy-Littlewood-Polya convex symmetric sums)"
+      },
+      {
+        "authors": [
+          "ETHPQ contributors"
+        ],
+        "priority_evidence": "Live track directory and GitHub PR search read 2026-12-14.",
+        "reference": "https://ethpq.org/research/",
+        "relationship": "Track context and leanXMSS parameters (58,106); prior-art positioning only.",
+        "title": "ETHPQ research directory: constant-sum WOTS+C layers and leanXMSS parameters"
+      }
+    ]
+  },
+  "research_direction": "Quantitative stability of exact cost extrema on constant-sum WOTS+C layers",
+  "schema_version": 3,
+  "title": "Exact second minimum of separable strictly-convex digit cost on constant-sum WOTS+C layers: sharp gap and profiles (formal)"
+}
